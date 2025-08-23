@@ -1,0 +1,27 @@
+{
+  "environment": "web",
+  "format": "html",
+  "prefix": "https://storage.googleapis.com",
+  "mainga": "UA-49880327-14",
+  "updated": "2025-08-22T17:39:25+05:30",
+  "id": "setup-codelab",
+  "duration": 0,
+  "title": "Building a React App with Vite and DaisyUI",
+  "summary": "“This codelab will guide you through creating a React application with Vite and DaisyUI, from initial setup to running your first component.”",
+  "source": "codelabs/source/setup-codelab.md",
+  "theme": "",
+  "status": [
+    "published"
+  ],
+  "category": [
+    "web",
+    "react",
+    "vite",
+    "daisyui"
+  ],
+  "tags": [
+    "web"
+  ],
+  "feedback": "https://github.com/your-repo",
+  "url": "setup-codelab"
+}

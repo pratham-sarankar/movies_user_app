@@ -1,0 +1,27 @@
+{
+  "environment": "web",
+  "format": "html",
+  "prefix": "https://storage.googleapis.com",
+  "mainga": "UA-49880327-14",
+  "updated": "2025-08-23T17:23:20+05:30",
+  "id": "login-codelab",
+  "duration": 0,
+  "title": "Designing the Login Page and Calling the Login API",
+  "summary": "“This codelab will guide you through designing a login page, calling the login API, and handling user authentication in your React application.”",
+  "source": "codelabs/source/login-codelab.md",
+  "theme": "",
+  "status": [
+    "published"
+  ],
+  "category": [
+    "web",
+    "react",
+    "authentication",
+    "api"
+  ],
+  "tags": [
+    "web"
+  ],
+  "feedback": "https://github.com/pratham-sarankar/movies_user_app",
+  "url": "login-codelab"
+}

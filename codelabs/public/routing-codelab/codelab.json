@@ -1,0 +1,27 @@
+{
+  "environment": "web",
+  "format": "html",
+  "prefix": "https://storage.googleapis.com",
+  "mainga": "UA-49880327-14",
+  "updated": "2025-08-22T18:22:31+05:30",
+  "id": "routing-codelab",
+  "duration": 0,
+  "title": "Setting Up Routing with React Router DOM",
+  "summary": "“This codelab will guide you through setting up routing in your React application using react-router-dom, creating a multi-page application with proper navigation.”",
+  "source": "codelabs/source/routing-codelab.md",
+  "theme": "",
+  "status": [
+    "published"
+  ],
+  "category": [
+    "web",
+    "react",
+    "routing",
+    "reactrouter"
+  ],
+  "tags": [
+    "web"
+  ],
+  "feedback": "https://github.com/pratham-sarankar/movies_user_app",
+  "url": "routing-codelab"
+}

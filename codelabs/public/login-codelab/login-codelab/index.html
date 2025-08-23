@@ -1,0 +1,278 @@
+
+<!doctype html>
+
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#4F7DC9">
+  <meta charset="UTF-8">
+  <title>Designing the Login Page and Calling the Login API</title>
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Code+Pro:400|Roboto:400,300,400italic,500,700|Roboto+Mono">
+  <link rel="stylesheet" href="//fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://storage.googleapis.com/claat-public/codelab-elements.css">
+  <style>
+    .success {
+      color: #1e8e3e;
+    }
+    .error {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+  <google-codelab-analytics gaid="UA-49880327-14" ga4id=""></google-codelab-analytics>
+  <google-codelab codelab-gaid=""
+                  codelab-ga4id=""
+                  id="login-codelab"
+                  title="Designing the Login Page and Calling the Login API"
+                  environment="web"
+                  feedback-link="https://github.com/pratham-sarankar/movies_user_app">
+    
+      <google-codelab-step label="Overview" duration="0">
+        <p>In this codelab, you&#39;ll learn how to create a fully functional login page in your React application. You&#39;ll design the UI, handle user input, call a login API, manage the user&#39;s session using local storage, and protect routes.</p>
+<p><strong>What you&#39;ll learn:</strong></p>
+<ul>
+<li>How to create a login form with input fields for email and password.</li>
+<li>How to read environment variables from a <code>.env</code> file in a Vite project.</li>
+<li>How to make a POST request to a login API.</li>
+<li>How to store authentication tokens and user data in local storage.</li>
+<li>How to redirect users after a successful login.</li>
+<li>How to create a protected route that only logged-in users can access.</li>
+<li>How to prevent logged-in users from accessing the login page.</li>
+</ul>
+<p><strong>What you&#39;ll build:</strong></p>
+<ul>
+<li>A stylish and functional login page.</li>
+<li>A system for calling a login API and handling the response.</li>
+<li>A mechanism for storing user sessions.</li>
+<li>A protected home page and a public login page.</li>
+</ul>
+<p><strong>Prerequisites:</strong></p>
+<ul>
+<li>Completed the <code>routing-codelab</code> or have a React project with <code>react-router-dom</code> set up.</li>
+<li>Basic knowledge of React hooks (<code>useState</code>, <code>useEffect</code>).</li>
+<li>Familiarity with making API requests (e.g., using <code>fetch</code> or <code>axios</code>).</li>
+</ul>
+<p><strong>Estimated time:</strong> 35-45 minutes</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Setup" duration="0">
+        <h2 is-upgraded>Step 1: Install Axios</h2>
+<p>We&#39;ll use <code>axios</code> to make API requests. It&#39;s a popular and easy-to-use library.</p>
+<pre><code language="language-bash" class="language-bash">npm install axios
+</code></pre>
+<h2 is-upgraded>Step 2: Update the Login Page</h2>
+<p>Let&#39;s update the <code>src/pages/Login.jsx</code> file with a complete login form.</p>
+<pre><code language="language-jsx:src/pages/Login.jsx" class="language-jsx:src/pages/Login.jsx">import React, { useState, useEffect } from &#34;react&#34;;
+import { useNavigate } from &#34;react-router-dom&#34;;
+import axios from &#34;axios&#34;;
+
+export default function Login() {
+  const [email, setEmail] = useState(&#34;&#34;);
+  const [password, setPassword] = useState(&#34;&#34;);
+  const navigate = useNavigate();
+
+  useEffect(() =&gt; {
+    const token = localStorage.getItem(&#34;token&#34;);
+    if (token) {
+      navigate(&#34;/&#34;);
+    }
+  }, [navigate]);
+
+  const handleLogin = async (e) =&gt; {
+    e.preventDefault();
+    try {
+      const response = await axios.post(
+        `${import.meta.env.VITE_API_URL}/auth/login`,
+        {
+          email,
+          password,
+        }
+      );
+      const { token, user } = response.data;
+      localStorage.setItem(&#34;token&#34;, token);
+      localStorage.setItem(&#34;user&#34;, JSON.stringify(user));
+      navigate(&#34;/&#34;);
+    } catch (error) {
+      console.error(&#34;Login failed:&#34;, error);
+      // You can add more specific error handling here, like showing a message to the user.
+    }
+  };
+
+  return (
+    &lt;div className=&#34;min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center&#34;&gt;
+      &lt;div className=&#34;card w-96 bg-base-100 shadow-xl&#34;&gt;
+        &lt;div className=&#34;card-body&#34;&gt;
+          &lt;h2 className=&#34;card-title text-2xl font-bold text-center&#34;&gt;Login&lt;/h2&gt;
+          &lt;p className=&#34;text-center text-gray-600&#34;&gt;
+            Welcome back! Please sign in to your account.
+          &lt;/p&gt;
+          &lt;form onSubmit={handleLogin}&gt;
+            &lt;div className=&#34;form-control&#34;&gt;
+              &lt;label className=&#34;label&#34;&gt;
+                &lt;span className=&#34;label-text&#34;&gt;Email&lt;/span&gt;
+              &lt;/label&gt;
+              &lt;input
+                type=&#34;email&#34;
+                placeholder=&#34;email&#34;
+                className=&#34;input input-bordered&#34;
+                value={email}
+                onChange={(e) =&gt; setEmail(e.target.value)}
+                required
+              /&gt;
+            &lt;/div&gt;
+            &lt;div className=&#34;form-control&#34;&gt;
+              &lt;label className=&#34;label&#34;&gt;
+                &lt;span className=&#34;label-text&#34;&gt;Password&lt;/span&gt;
+              &lt;/label&gt;
+              &lt;input
+                type=&#34;password&#34;
+                placeholder=&#34;password&#34;
+                className=&#34;input input-bordered&#34;
+                value={password}
+                onChange={(e) =&gt; setPassword(e.target.value)}
+                required
+              /&gt;
+            &lt;/div&gt;
+            &lt;div className=&#34;form-control mt-6&#34;&gt;
+              &lt;button className=&#34;btn btn-primary&#34;&gt;Login&lt;/button&gt;
+            &lt;/div&gt;
+          &lt;/form&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<h2 is-upgraded>Step 3: Accessing Environment Variables</h2>
+<p>In Vite, environment variables from <code>.env</code> files are exposed on the <code>import.meta.env</code> object. We are using <code>import.meta.env.VITE_API_URL</code> to get the backend URL.</p>
+<h2 is-upgraded>Step 4: Update the Home Page</h2>
+<p>Let&#39;s modify the <code>src/pages/Home.jsx</code> to be a protected page. It will display user information and a logout button.</p>
+<pre><code language="language-jsx:src/pages/Home.jsx" class="language-jsx:src/pages/Home.jsx">import React, { useEffect, useState } from &#34;react&#34;;
+import { useNavigate } from &#34;react-router-dom&#34;;
+
+export default function Home() {
+  const navigate = useNavigate();
+  const [user, setUser] = useState(null);
+
+  useEffect(() =&gt; {
+    const storedUser = localStorage.getItem(&#34;user&#34;);
+    const token = localStorage.getItem(&#34;token&#34;);
+
+    if (!token || !storedUser) {
+      navigate(&#34;/login&#34;);
+    } else {
+      setUser(JSON.parse(storedUser));
+    }
+  }, [navigate]);
+
+  const handleLogout = () =&gt; {
+    localStorage.removeItem(&#34;token&#34;);
+    localStorage.removeItem(&#34;user&#34;);
+    navigate(&#34;/login&#34;);
+  };
+
+  if (!user) {
+    return null; // or a loading spinner
+  }
+
+  return (
+    &lt;div className=&#34;min-h-screen bg-gradient-to-br from-purple-50 to-pink-100&#34;&gt;
+      &lt;div className=&#34;container mx-auto px-4 py-8&#34;&gt;
+        &lt;h1 className=&#34;text-4xl font-bold text-center mb-8&#34;&gt;
+          Welcome, {user.name}!
+        &lt;/h1&gt;
+        &lt;p className=&#34;text-center text-gray-600 text-lg mb-8&#34;&gt;
+          You are logged in with the email: {user.email}
+        &lt;/p&gt;
+        &lt;div className=&#34;text-center&#34;&gt;
+          &lt;button className=&#34;btn btn-primary btn-lg&#34; onClick={handleLogout}&gt;
+            Logout
+          &lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="How It Works" duration="0">
+        <ol type="1">
+<li><strong>Login Page (</strong><strong><code>Login.jsx</code></strong><strong>):</strong><ul>
+<li>It uses the <code>useState</code> hook to manage the <code>email</code> and <code>password</code> fields.</li>
+<li>The <code>useEffect</code> hook checks if a token exists in <code>localStorage</code>. If it does, it redirects the already logged-in user to the home page (<code>/</code>).</li>
+<li><code>handleLogin</code> is an <code>async</code> function that is called on form submission.</li>
+<li>It makes a <code>POST</code> request to the <code>/auth/login</code> endpoint using <code>axios</code>. The URL is constructed using the <code>VITE_API_URL</code> from the <code>.env</code> file.</li>
+<li>On a successful login, the <code>token</code> and <code>user</code> object from the response are stored in <code>localStorage</code>.</li>
+<li>The user is then redirected to the home page using <code>navigate("/")</code>.</li>
+<li>If the login fails, an error is logged to the console.</li>
+</ul>
+</li>
+<li><strong>Home Page (</strong><strong><code>Home.jsx</code></strong><strong>):</strong><ul>
+<li>This component now acts as a protected route.</li>
+<li>The <code>useEffect</code> hook checks for the presence of the <code>token</code> and <code>user</code> in <code>localStorage</code>.</li>
+<li>If they don&#39;t exist, it redirects the user to the <code>/login</code> page.</li>
+<li>If they do exist, the user&#39;s information is parsed and displayed.</li>
+<li>The <code>handleLogout</code> function removes the <code>token</code> and <code>user</code> from <code>localStorage</code> and redirects the user back to the login page.</li>
+</ul>
+</li>
+</ol>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Testing the Application" duration="0">
+        <h2 is-upgraded>Step 5: Run the App</h2>
+<p>Start your development server if it&#39;s not already running:</p>
+<pre><code language="language-bash" class="language-bash">npm run dev
+</code></pre>
+<h2 is-upgraded>Step 6: Test the Login Flow</h2>
+<ol type="1">
+<li>Open your browser to <code>http://localhost:5173</code>. You should be redirected to the login page.</li>
+<li>Try to navigate to the home page directly (<code>/</code>). You should be redirected back to the login page.</li>
+<li>Enter the credentials: <ul>
+<li><strong>Email: </strong><code>test@gmail.com</code></li>
+<li><strong>Password: </strong><code>Test@123</code></li>
+</ul>
+</li>
+<li>Click the &#34;Login&#34; button.</li>
+<li>You should be redirected to the home page, where you&#39;ll see a welcome message with your name and email.</li>
+<li>Refresh the page. You should remain on the home page.</li>
+<li>Click the &#34;Logout&#34; button. You should be redirected back to the login page.</li>
+<li>Try to go to the home page again. You should be blocked and sent to the login page.</li>
+<li>Go to the login page. Since you are logged out, you should see the login form.</li>
+</ol>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Summary" duration="0">
+        <p>Congratulations! You have successfully:</p>
+<p>✅ Created a complete login form. ✅ Fetched API credentials from a <code>.env</code> file. ✅ Implemented an API call to a login endpoint. ✅ Handled user authentication and session management using <code>localStorage</code>. ✅ Created a protected home page. ✅ Prevented logged-in users from seeing the login page.</p>
+<h2 is-upgraded>Next Steps</h2>
+<ul>
+<li>Implement a registration page and API call.</li>
+<li>Add more sophisticated error handling and display messages to the user.</li>
+<li>Use a state management library like Redux or Zustand to manage user authentication state.</li>
+<li>Create a more robust protected route component.</li>
+<li>Explore other authentication strategies like OAuth.</li>
+</ul>
+
+
+      </google-codelab-step>
+    
+  </google-codelab>
+
+  <script src="https://storage.googleapis.com/claat-public/native-shim.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/custom-elements.min.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/prettify.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/codelab-elements.js"></script>
+  <script src="//support.google.com/inapp/api.js"></script>
+
+</body>
+</html>

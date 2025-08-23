@@ -1,0 +1,221 @@
+
+<!doctype html>
+
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#4F7DC9">
+  <meta charset="UTF-8">
+  <title>Building a React App with Vite and DaisyUI</title>
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Code+Pro:400|Roboto:400,300,400italic,500,700|Roboto+Mono">
+  <link rel="stylesheet" href="//fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://storage.googleapis.com/claat-public/codelab-elements.css">
+  <style>
+    .success {
+      color: #1e8e3e;
+    }
+    .error {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+  <google-codelab-analytics gaid="UA-49880327-14" ga4id=""></google-codelab-analytics>
+  <google-codelab codelab-gaid=""
+                  codelab-ga4id=""
+                  id="setup-codelab"
+                  title="Building a React App with Vite and DaisyUI"
+                  environment="web"
+                  feedback-link="https://github.com/your-repo">
+    
+      <google-codelab-step label="Overview" duration="0">
+        <p>In this codelab, you&#39;ll learn how to create a modern React application using <strong>Vite</strong> as the build tool and <strong>DaisyUI</strong> for beautiful UI components. You&#39;ll build a simple login page that demonstrates the power of these tools working together.</p>
+<p><strong>What you&#39;ll learn:</strong></p>
+<ul>
+<li>How to set up a new React project with Vite</li>
+<li>How to integrate Tailwind CSS and DaisyUI using the latest approach</li>
+<li>How to configure the project for development</li>
+<li>How to run and build your application</li>
+</ul>
+<p><strong>What you&#39;ll build:</strong></p>
+<ul>
+<li>A modern React application with Vite and DaisyUI integration</li>
+<li>Basic project structure ready for development</li>
+<li>Tailwind CSS and DaisyUI properly configured</li>
+</ul>
+<p><strong>Prerequisites:</strong></p>
+<ul>
+<li>Basic knowledge of HTML, CSS, and JavaScript</li>
+<li>Node.js installed on your system (version 16 or higher)</li>
+<li>A code editor (VS Code recommended)</li>
+</ul>
+<p><strong>Estimated time:</strong> 30-45 minutes</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Setup" duration="0">
+        <h2 is-upgraded>Step 1: Create a new Vite project</h2>
+<p>First, let&#39;s create a new Vite project. Open your terminal and run:</p>
+<pre><code language="language-bash" class="language-bash">npm create vite@latest movies_user_app -- --template react
+cd movies_user_app
+</code></pre>
+<p>This command will:</p>
+<ul>
+<li>Create a new directory called <code>movies_user_app</code></li>
+<li>Set up a React project with Vite</li>
+<li>Install basic dependencies</li>
+</ul>
+<h2 is-upgraded>Step 2: Install dependencies</h2>
+<p>Now let&#39;s install the project dependencies:</p>
+<pre><code language="language-bash" class="language-bash">npm install
+</code></pre>
+<p>This will install all the packages defined in <code>package.json</code>, including:</p>
+<ul>
+<li>React and React DOM</li>
+<li>Vite build tool</li>
+<li>ESLint for code quality</li>
+</ul>
+<h2 is-upgraded>Step 3: Install Tailwind CSS and DaisyUI</h2>
+<p>Install Tailwind CSS and DaisyUI using the latest approach:</p>
+<pre><code language="language-bash" class="language-bash">npm install tailwindcss@latest @tailwindcss/vite@latest daisyui@latest
+</code></pre>
+<h2 is-upgraded>Step 4: Add Tailwind CSS to Vite config</h2>
+<p>Update your <code>vite.config.js</code> file to include the Tailwind CSS plugin:</p>
+<pre><code language="language-javascript:vite.config.js" class="language-javascript:vite.config.js">import { defineConfig } from &#39;vite&#39;;
+import react from &#39;@vitejs/plugin-react&#39;;
+import tailwindcss from &#39;@tailwindcss/vite&#39;;
+
+export default defineConfig({
+  plugins: [
+    react(),
+    tailwindcss()
+  ],
+});
+</code></pre>
+<h2 is-upgraded>Step 5: Configure Tailwind CSS and DaisyUI in CSS</h2>
+<p>Update your <code>src/index.css</code> file to include Tailwind CSS and DaisyUI:</p>
+<pre><code language="language-css:src/index.css" class="language-css:src/index.css">@import &#34;tailwindcss&#34;;
+@plugin &#34;daisyui&#34;;
+</code></pre>
+<p>Now you can use daisyUI class names!</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Setting Up the Basic Application" duration="0">
+        <h2 is-upgraded>Step 6: Create a simple App component</h2>
+<p>Replace the contents of <code>src/App.jsx</code> with a basic structure:</p>
+<pre><code language="language-jsx:src/App.jsx" class="language-jsx:src/App.jsx">import React from &#34;react&#34;;
+
+export default function App() {
+  return (
+    &lt;div className=&#34;min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center&#34;&gt;
+      &lt;div className=&#34;card w-96 bg-base-100 shadow-xl&#34;&gt;
+        &lt;div className=&#34;card-body&#34;&gt;
+          &lt;h2 className=&#34;card-title text-2xl font-bold text-center&#34;&gt;Welcome to Your App!&lt;/h2&gt;
+          &lt;p className=&#34;text-center text-gray-600&#34;&gt;
+            Your React + Vite + DaisyUI project is ready!
+          &lt;/p&gt;
+          &lt;div className=&#34;card-actions justify-center mt-4&#34;&gt;
+            &lt;button className=&#34;btn btn-primary&#34;&gt;Get Started&lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<h2 is-upgraded>Step 7: Update the main entry point</h2>
+<p>Make sure your <code>src/main.jsx</code> file looks like this:</p>
+<pre><code language="language-jsx:src/main.jsx" class="language-jsx:src/main.jsx">import React from &#39;react&#39;
+import ReactDOM from &#39;react-dom/client&#39;
+import App from &#39;./App.jsx&#39;
+import &#39;./index.css&#39;
+
+ReactDOM.createRoot(document.getElementById(&#39;root&#39;)).render(
+  &lt;React.StrictMode&gt;
+    &lt;App /&gt;
+  &lt;/React.StrictMode&gt;,
+)
+</code></pre>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Running the Application" duration="0">
+        <h2 is-upgraded>Step 8: Start the development server</h2>
+<p>Now you can run your application! In your terminal, execute:</p>
+<pre><code language="language-bash" class="language-bash">npm run dev
+</code></pre>
+<p>This will:</p>
+<ul>
+<li>Start the Vite development server</li>
+<li>Open your application in the browser (usually at <code>http://localhost:5173</code>)</li>
+<li>Enable hot module replacement for instant updates</li>
+</ul>
+<h2 is-upgraded>Step 9: View your application</h2>
+<p>Open your browser and navigate to the URL shown in your terminal (typically <code>http://localhost:5173</code>). You should see:</p>
+<ul>
+<li>A beautiful welcome card with a gradient background</li>
+<li>DaisyUI-styled components (card, button)</li>
+<li>Responsive design that works on all screen sizes</li>
+<li>Modern UI components with hover effects</li>
+</ul>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Testing DaisyUI Components" duration="0">
+        <p>Now that your project is set up, you can test that DaisyUI is working correctly. The simple welcome card we created uses several DaisyUI classes:</p>
+<ul>
+<li><strong>Card</strong>: <code>card</code>, <code>card-body</code>, <code>card-title</code></li>
+<li><strong>Button</strong>: <code>btn</code>, <code>btn-primary</code></li>
+<li><strong>Layout</strong>: <code>card-actions</code></li>
+</ul>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Troubleshooting" duration="0">
+        <h2 is-upgraded>Common Issues</h2>
+<p><strong>Port already in use:</strong> If you get a port conflict, Vite will automatically suggest an alternative port.</p>
+<p><strong>Dependencies not found:</strong> Make sure you&#39;ve run <code>npm install</code> after adding new packages.</p>
+<p><strong>DaisyUI components not styled:</strong> Ensure you&#39;ve added the <code>@plugin "daisyui"</code> directive to your CSS file.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Summary" duration="0">
+        <p>Congratulations! You&#39;ve successfully:</p>
+<p>✅ Created a React application with Vite<br> ✅ Integrated Tailwind CSS using the latest @tailwindcss/vite approach<br> ✅ Added DaisyUI for beautiful UI components<br> ✅ Set up a basic project structure ready for development<br> ✅ Learned how to run your application</p>
+<h2 is-upgraded>What You&#39;ve Learned</h2>
+<ul>
+<li><strong>Vite</strong>: A fast build tool for modern web development</li>
+<li><strong>Tailwind CSS</strong>: Integration using the latest @tailwindcss/vite plugin</li>
+<li><strong>DaisyUI</strong>: A component library that works seamlessly with Tailwind CSS</li>
+<li><strong>Project Setup</strong>: How to configure a modern React development environment</li>
+</ul>
+<h2 is-upgraded>Next Steps</h2>
+<ul>
+<li>Explore more DaisyUI components in their <a href="https://daisyui.com/" target="_blank">documentation</a></li>
+<li>Learn about Tailwind CSS utilities and customization</li>
+<li>Start building your application features</li>
+<li>Add more pages and implement routing</li>
+<li>Integrate with a backend API</li>
+</ul>
+<p>Your React application is now ready for development! The combination of Vite, Tailwind CSS, and DaisyUI provides a powerful foundation for building modern, beautiful web applications.</p>
+
+
+      </google-codelab-step>
+    
+  </google-codelab>
+
+  <script src="https://storage.googleapis.com/claat-public/native-shim.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/custom-elements.min.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/prettify.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/codelab-elements.js"></script>
+  <script src="//support.google.com/inapp/api.js"></script>
+
+</body>
+</html>

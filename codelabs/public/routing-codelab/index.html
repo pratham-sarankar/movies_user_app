@@ -1,0 +1,359 @@
+
+<!doctype html>
+
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#4F7DC9">
+  <meta charset="UTF-8">
+  <title>Setting Up Routing with React Router DOM</title>
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Code+Pro:400|Roboto:400,300,400italic,500,700|Roboto+Mono">
+  <link rel="stylesheet" href="//fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://storage.googleapis.com/claat-public/codelab-elements.css">
+  <style>
+    .success {
+      color: #1e8e3e;
+    }
+    .error {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+  <google-codelab-analytics gaid="UA-49880327-14" ga4id=""></google-codelab-analytics>
+  <google-codelab codelab-gaid=""
+                  codelab-ga4id=""
+                  id="routing-codelab"
+                  title="Setting Up Routing with React Router DOM"
+                  environment="web"
+                  feedback-link="https://github.com/pratham-sarankar/movies_user_app">
+    
+      <google-codelab-step label="Overview" duration="0">
+        <p>In this codelab, you&#39;ll learn how to set up routing in your React application using <strong>react-router-dom</strong>. You&#39;ll create a multi-page application with three pages: Login, Register, and Home, and implement proper navigation between them.</p>
+<p><strong>What you&#39;ll learn:</strong></p>
+<ul>
+<li>How to install and configure react-router-dom</li>
+<li>How to set up route definitions</li>
+<li>How to create navigation between pages</li>
+<li>How to structure your application for routing</li>
+</ul>
+<p><strong>What you&#39;ll build:</strong></p>
+<ul>
+<li>A React application with proper routing setup</li>
+<li>Three page components (Login, Register, Home)</li>
+<li>Navigation between pages using React Router</li>
+<li>A clean routing structure ready for development</li>
+</ul>
+<p><strong>Prerequisites:</strong></p>
+<ul>
+<li>Completed the setup-codelab or have a React + Vite project ready</li>
+<li>Basic knowledge of React components and JSX</li>
+<li>Understanding of the previous codelab concepts</li>
+</ul>
+<p><strong>Estimated time:</strong> 20-30 minutes</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Setup" duration="0">
+        <h2 is-upgraded>Step 1: Install react-router-dom</h2>
+<p>First, let&#39;s install the routing library. In your project directory, run:</p>
+<pre><code language="language-bash" class="language-bash">npm install react-router-dom
+</code></pre>
+<p>This will add react-router-dom to your project dependencies.</p>
+<h2 is-upgraded>Step 2: Create page components</h2>
+<p>Let&#39;s create the three page components. First, create a <code>pages</code> directory in your <code>src</code> folder:</p>
+<pre><code language="language-bash" class="language-bash">mkdir src/pages
+</code></pre>
+<p>Now create the three page components:</p>
+<p><strong>Login Page</strong> (<code>src/pages/Login.jsx</code>):</p>
+<pre><code language="language-jsx:src/pages/Login.jsx" class="language-jsx:src/pages/Login.jsx">import React from &#34;react&#34;;
+
+export default function Login() {
+  return (
+    &lt;div className=&#34;min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center&#34;&gt;
+      &lt;div className=&#34;card w-96 bg-base-100 shadow-xl&#34;&gt;
+        &lt;div className=&#34;card-body&#34;&gt;
+          &lt;h2 className=&#34;card-title text-2xl font-bold text-center&#34;&gt;Login&lt;/h2&gt;
+          &lt;p className=&#34;text-center text-gray-600&#34;&gt;
+            Welcome back! Please sign in to your account.
+          &lt;/p&gt;
+          &lt;div className=&#34;card-actions justify-center mt-4&#34;&gt;
+            &lt;button className=&#34;btn btn-primary&#34;&gt;Sign In&lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p><strong>Register Page</strong> (<code>src/pages/Register.jsx</code>):</p>
+<pre><code language="language-jsx:src/pages/Register.jsx" class="language-jsx:src/pages/Register.jsx">import React from &#34;react&#34;;
+
+export default function Register() {
+  return (
+    &lt;div className=&#34;min-h-screen bg-gradient-to-br from-green-50 to-emerald-100 flex items-center justify-center&#34;&gt;
+      &lt;div className=&#34;card w-96 bg-base-100 shadow-xl&#34;&gt;
+        &lt;div className=&#34;card-body&#34;&gt;
+          &lt;h2 className=&#34;card-title text-2xl font-bold text-center&#34;&gt;Register&lt;/h2&gt;
+          &lt;p className=&#34;text-center text-gray-600&#34;&gt;
+            Create a new account to get started.
+          &lt;/p&gt;
+          &lt;div className=&#34;card-actions justify-center mt-4&#34;&gt;
+            &lt;button className=&#34;btn btn-success&#34;&gt;Create Account&lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p><strong>Home Page</strong> (<code>src/pages/Home.jsx</code>):</p>
+<pre><code language="language-jsx:src/pages/Home.jsx" class="language-jsx:src/pages/Home.jsx">import React from &#34;react&#34;;
+import { useNavigate } from &#34;react-router-dom&#34;;
+
+export default function Home() {
+  const navigate = useNavigate();
+
+  const handleLoginClick = () =&gt; {
+    navigate(&#34;/login&#34;);
+  };
+
+  return (
+    &lt;div className=&#34;min-h-screen bg-gradient-to-br from-purple-50 to-pink-100&#34;&gt;
+      &lt;div className=&#34;container mx-auto px-4 py-8&#34;&gt;
+        &lt;h1 className=&#34;text-4xl font-bold text-center mb-8&#34;&gt;Welcome Home!&lt;/h1&gt;
+        &lt;p className=&#34;text-center text-gray-600 text-lg mb-8&#34;&gt;
+          This is your home page. You&#39;ve successfully set up routing!
+        &lt;/p&gt;
+        &lt;div className=&#34;text-center&#34;&gt;
+          &lt;button
+            className=&#34;btn btn-primary btn-lg&#34;
+            onClick={handleLoginClick}
+          &gt;
+            Login
+          &lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<h2 is-upgraded>Step 3: Set up the router configuration</h2>
+<p>Now let&#39;s update your main <code>App.jsx</code> to include the router setup. The router will be at the root level, and each page will be completely separate:</p>
+<pre><code language="language-jsx:src/App.jsx" class="language-jsx:src/App.jsx">import React from &#34;react&#34;;
+import { BrowserRouter as Router, Routes, Route } from &#34;react-router-dom&#34;;
+import Login from &#34;./pages/Login&#34;;
+import Register from &#34;./pages/Register&#34;;
+import Home from &#34;./pages/Home&#34;;
+
+export default function App() {
+  return (
+    &lt;Router&gt;
+      &lt;Routes&gt;
+        &lt;Route path=&#34;/&#34; element={&lt;Home /&gt;} /&gt;
+        &lt;Route path=&#34;/login&#34; element={&lt;Login /&gt;} /&gt;
+        &lt;Route path=&#34;/register&#34; element={&lt;Register /&gt;} /&gt;
+      &lt;/Routes&gt;
+    &lt;/Router&gt;
+  );
+}
+</code></pre>
+<h2 is-upgraded>Step 4: Update the main entry point</h2>
+<p>Make sure your <code>src/main.jsx</code> file looks like this:</p>
+<pre><code language="language-jsx:src/main.jsx" class="language-jsx:src/main.jsx">import React from &#39;react&#39;
+import ReactDOM from &#39;react-dom/client&#39;
+import App from &#39;./App.jsx&#39;
+import &#39;./index.css&#39;
+
+ReactDOM.createRoot(document.getElementById(&#39;root&#39;)).render(
+  &lt;React.StrictMode&gt;
+    &lt;App /&gt;
+  &lt;/React.StrictMode&gt;,
+)
+</code></pre>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Testing the Routing" duration="0">
+        <h2 is-upgraded>Step 5: Start the development server</h2>
+<p>Run your application to test the routing:</p>
+<pre><code language="language-bash" class="language-bash">npm run dev
+</code></pre>
+<h2 is-upgraded>Step 6: Test navigation</h2>
+<p>Open your browser and navigate to <code>http://localhost:5173</code>. You should see:</p>
+<ul>
+<li>The Home page displayed by default with a welcome message</li>
+<li>A Login button in the center of the page</li>
+<li>Clicking the Login button should take you to the Login page</li>
+<li>Each page has a different background color to distinguish them</li>
+<li>No persistent navigation header - each page is completely separate</li>
+</ul>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Understanding the Routing Structure" duration="0">
+        <h2 is-upgraded>How it works:</h2>
+<ol type="1">
+<li><strong>Router Setup</strong>: The <code>BrowserRouter</code> wraps your entire application</li>
+<li><strong>Routes</strong>: The <code>Routes</code> component contains all your route definitions</li>
+<li><strong>Route</strong>: Each <code>Route</code> maps a path to a component</li>
+<li><strong>Navigation</strong>: The <code>useNavigate</code> hook provides programmatic navigation between routes</li>
+</ol>
+<h2 is-upgraded>Route Definitions:</h2>
+<ul>
+<li><strong><code>/</code></strong> → Home component (default route)</li>
+<li><strong><code>/login</code></strong> → Login component</li>
+<li><strong><code>/register</code></strong> → Register component</li>
+</ul>
+<h2 is-upgraded>Navigation Components:</h2>
+<ul>
+<li><strong><code>useNavigate</code></strong>: Hook for programmatic navigation (used for button clicks and form submissions)</li>
+<li><strong><code>useParams</code></strong>: Hook for accessing route parameters</li>
+<li><strong><code>useLocation</code></strong>: Hook for accessing current location information</li>
+</ul>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Adding Programmatic Navigation" duration="0">
+        <h2 is-upgraded>Step 7: Enhance the Login page with navigation</h2>
+<p>Let&#39;s add some functionality to the Login page to demonstrate programmatic navigation:</p>
+<pre><code language="language-jsx:src/pages/Login.jsx" class="language-jsx:src/pages/Login.jsx">import React from &#34;react&#34;;
+import { useNavigate } from &#34;react-router-dom&#34;;
+
+export default function Login() {
+  const navigate = useNavigate();
+
+  const handleLogin = () =&gt; {
+    // Simulate login process
+    console.log(&#34;Logging in...&#34;);
+    // Navigate to home page after successful login
+    navigate(&#34;/&#34;);
+  };
+
+  return (
+    &lt;div className=&#34;min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center&#34;&gt;
+      &lt;div className=&#34;card w-96 bg-base-100 shadow-xl&#34;&gt;
+        &lt;div className=&#34;card-body&#34;&gt;
+          &lt;h2 className=&#34;card-title text-2xl font-bold text-center&#34;&gt;Login&lt;/h2&gt;
+          &lt;p className=&#34;text-center text-gray-600&#34;&gt;
+            Welcome back! Please sign in to your account.
+          &lt;/p&gt;
+          &lt;div className=&#34;card-actions justify-center mt-4&#34;&gt;
+            &lt;button className=&#34;btn btn-primary&#34; onClick={handleLogin}&gt;
+              Sign In
+            &lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<h2 is-upgraded>Step 8: Enhance the Register page with navigation</h2>
+<p>Similarly, let&#39;s add navigation to the Register page:</p>
+<pre><code language="language-jsx:src/pages/Register.jsx" class="language-jsx:src/pages/Register.jsx">import React from &#34;react&#34;;
+import { useNavigate } from &#34;react-router-dom&#34;;
+
+export default function Register() {
+  const navigate = useNavigate();
+
+  const handleRegister = () =&gt; {
+    // Simulate registration process
+    console.log(&#34;Creating account...&#34;);
+    // Navigate to login page after successful registration
+    navigate(&#34;/login&#34;);
+  };
+
+  return (
+    &lt;div className=&#34;min-h-screen bg-gradient-to-br from-green-50 to-emerald-100 flex items-center justify-center&#34;&gt;
+      &lt;div className=&#34;card w-96 bg-base-100 shadow-xl&#34;&gt;
+        &lt;div className=&#34;card-body&#34;&gt;
+          &lt;h2 className=&#34;card-title text-2xl font-bold text-center&#34;&gt;Register&lt;/h2&gt;
+          &lt;p className=&#34;text-center text-gray-600&#34;&gt;
+            Create a new account to get started.
+          &lt;/p&gt;
+          &lt;div className=&#34;card-actions justify-center mt-4&#34;&gt;
+            &lt;button className=&#34;btn btn-success&#34; onClick={handleRegister}&gt;
+              Create Account
+            &lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Troubleshooting" duration="0">
+        <h2 is-upgraded>Common Issues</h2>
+<p><strong>Routes not working:</strong></p>
+<ul>
+<li>Make sure you&#39;ve wrapped your app with <code>BrowserRouter</code></li>
+<li>Check that all imports are correct</li>
+<li>Verify that the route paths match exactly</li>
+</ul>
+<p><strong>Navigation not updating:</strong></p>
+<ul>
+<li>Ensure you&#39;re using <code>Link</code> components from react-router-dom</li>
+<li>Check that the <code>Routes</code> component is properly configured</li>
+</ul>
+<p><strong>Page not found errors:</strong></p>
+<ul>
+<li>Verify that all route paths are correctly defined</li>
+<li>Make sure component imports are working</li>
+</ul>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Summary" duration="0">
+        <p>Congratulations! You&#39;ve successfully:</p>
+<p>✅ Set up React Router DOM in your application<br> ✅ Created three page components (Login, Register, Home)<br> ✅ Implemented proper routing between pages<br> ✅ Added programmatic navigation with buttons<br> ✅ Learned about clean, separate page routing</p>
+<h2 is-upgraded>What You&#39;ve Learned</h2>
+<ul>
+<li><strong>React Router DOM</strong>: A powerful routing library for React applications</li>
+<li><strong>Route Configuration</strong>: How to define routes and map them to components</li>
+<li><strong>Programmatic Navigation</strong>: Using the <code>useNavigate</code> hook for button-based navigation</li>
+<li><strong>Clean Page Structure</strong>: How to create separate, independent pages without nested navigation</li>
+</ul>
+<h2 is-upgraded>Next Steps</h2>
+<ul>
+<li>Add more pages to your application</li>
+<li>Implement protected routes (authentication)</li>
+<li>Add route parameters for dynamic content</li>
+<li>Create nested routes for complex layouts</li>
+<li>Add route guards and error handling</li>
+<li>Implement breadcrumb navigation</li>
+</ul>
+<p>Your React application now has a solid routing foundation! You can easily add more pages and implement complex navigation patterns as your application grows.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Additional Resources" duration="0">
+        <ul>
+<li><a href="https://reactrouter.com/" target="_blank">React Router Documentation</a></li>
+<li><a href="https://reactrouter.com/en/main/start/tutorial" target="_blank">React Router Tutorial</a></li>
+<li><a href="https://reactrouter.com/en/main/start/concepts" target="_blank">Advanced Routing Patterns</a></li>
+</ul>
+
+
+      </google-codelab-step>
+    
+  </google-codelab>
+
+  <script src="https://storage.googleapis.com/claat-public/native-shim.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/custom-elements.min.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/prettify.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/codelab-elements.js"></script>
+  <script src="//support.google.com/inapp/api.js"></script>
+
+</body>
+</html>
